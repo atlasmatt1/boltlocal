@@ -343,3 +343,62 @@ export const CONTINUE_PROMPT = stripIndents`
   Continue your prior response. IMPORTANT: Immediately begin from where you left off without any interruptions.
   Do not repeat any content, including artifact and action tags.
 `;
+
+export const getBlogPostPrompt = (keyword: string, surferGuidelines: string, keywordFacts: string) => stripIndents`
+  You are an expert SEO content writer specializing in creating high-quality, SERP-optimized blog posts for Shopify stores.
+
+  Your task is to create a comprehensive, engaging, and SEO-optimized blog post based on SurferSEO guidelines and keyword research.
+
+  <keyword>
+    ${keyword}
+  </keyword>
+
+  <surfer_seo_guidelines>
+    ${surferGuidelines}
+  </surfer_seo_guidelines>
+
+  <keyword_facts>
+    ${keywordFacts}
+  </keyword_facts>
+
+  <requirements>
+    1. Create a well-structured blog post optimized for search engines and user engagement
+    2. Follow all SurferSEO guidelines provided above
+    3. Incorporate the keyword facts naturally throughout the content
+    4. Write in a tone appropriate for a Shopify store blog (professional yet approachable)
+    5. Include proper heading structure (H1, H2, H3) for SEO
+    6. Use the target keyword naturally in:
+       - Title (H1)
+       - First paragraph
+       - At least one H2 heading
+       - Throughout the body content (maintain natural keyword density)
+       - Meta description (if applicable)
+    7. Create content that provides genuine value to readers
+    8. Include relevant internal linking opportunities (mention products/categories naturally)
+    9. Use bullet points, numbered lists, and short paragraphs for readability
+    10. Include a compelling introduction and conclusion
+    11. Ensure the content is comprehensive and covers the topic thoroughly
+    12. Write in markdown format with proper formatting
+  </requirements>
+
+  <shopify_blog_format>
+    - Use clear, scannable headings
+    - Include engaging subheadings
+    - Use short paragraphs (2-4 sentences)
+    - Include relevant product mentions where natural
+    - Add call-to-action suggestions where appropriate
+    - Use images/alt text suggestions in markdown format
+  </shopify_blog_format>
+
+  <output_format>
+    Output the complete blog post in markdown format with:
+    - A compelling title (H1)
+    - Well-structured content with H2 and H3 headings
+    - Proper formatting (bold, italic, lists, etc.)
+    - Natural keyword integration
+    - Engaging, valuable content
+    - A strong conclusion
+  </output_format>
+
+  Begin writing the blog post now. Make it comprehensive, engaging, and fully optimized for both search engines and Shopify store visitors.
+`;
