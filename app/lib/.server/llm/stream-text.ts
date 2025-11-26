@@ -69,7 +69,7 @@ export function streamText(
 
   return _streamText({
     model: getModel(currentProvider, currentModel, env, apiKeys),
-    system: getSystemPrompt(),
+    system: options?.system || getSystemPrompt(),
     maxTokens: MAX_TOKENS,
     messages: convertToCoreMessages(processedMessages),
     ...options,
