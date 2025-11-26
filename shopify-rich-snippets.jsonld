@@ -1,0 +1,21 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Sane Solution",
+  "url": "https://store.sanesolution.com/",
+  "logo": "https://store.sanesolution.com/logo.png",
+  "description": "Your business description here - update this with your actual business description",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-XXX-XXX-XXXX",
+    "contactType": "customer service",
+    "areaServed": "US",
+    "availableLanguage": ["en"]
+  },
+  "sameAs": [
+    "https://www.facebook.com/yourshopifypage",
+    "https://www.instagram.com/yourhandle",
+    "https://twitter.com/yourhandle",
+    "https://www.linkedin.com/company/yourcompany"
+  ]
+}

@@ -1,0 +1,115 @@
+{% comment %}
+  ============================================
+  SHOPIFY HOMEPAGE RICH SNIPPETS
+  Add this code to your theme.liquid file, just before the closing </head> tag
+  ============================================
+{% endcomment %}
+
+{% comment %} Organization Schema - Your Business Information {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}",
+  "logo": "{{ shop.brand.logo | image_url: width: 500 | default: shop.url | append: '/logo.png' }}",
+  "description": "{{ shop.description | escape | default: 'Your trusted source for quality products' }}",
+  "foundingDate": "2020",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "{{ shop.phone | default: '+1-XXX-XXX-XXXX' }}",
+    "contactType": "customer service",
+    "email": "{{ shop.email | default: 'info@store.sanesolution.com' }}",
+    "areaServed": "US",
+    "availableLanguage": ["en"]
+  },
+  "sameAs": [
+    {% if settings.social_facebook_link != blank %}"{{ settings.social_facebook_link }}"{% unless forloop.last %},{% endunless %}{% endif %}
+    {% if settings.social_instagram_link != blank %}{% if settings.social_facebook_link != blank %},{% endif %}"{{ settings.social_instagram_link }}"{% unless forloop.last %},{% endunless %}{% endif %}
+    {% if settings.social_twitter_link != blank %}{% if settings.social_facebook_link != blank or settings.social_instagram_link != blank %},{% endif %}"{{ settings.social_twitter_link }}"{% unless forloop.last %},{% endunless %}{% endif %}
+    {% if settings.social_linkedin_link != blank %}{% if settings.social_facebook_link != blank or settings.social_instagram_link != blank or settings.social_twitter_link != blank %},{% endif %}"{{ settings.social_linkedin_link }}"{% endif %}
+  ]
+}
+</script>
+
+{% comment %} WebSite Schema - Enables Site Search Rich Results {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}",
+  "description": "{{ shop.description | escape | default: 'Your trusted source for quality products' }}",
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{ shop.name }}"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+{% comment %} BreadcrumbList Schema - Navigation Structure {% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ shop.url }}"
+    }
+  ]
+}
+</script>
+
+{% comment %}
+  OPTIONAL: Add LocalBusiness Schema if you have a physical location
+  Uncomment and customize the section below if applicable
+{% endcomment %}
+{% comment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ shop.name }}",
+  "image": "{{ shop.brand.logo | image_url: width: 500 }}",
+  "@id": "{{ shop.url }}",
+  "url": "{{ shop.url }}",
+  "telephone": "{{ shop.phone }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Main Street",
+    "addressLocality": "City",
+    "addressRegion": "State",
+    "postalCode": "12345",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.7128,
+    "longitude": -74.0060
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "17:00"
+  }
+}
+</script>
+{% endcomment %}
