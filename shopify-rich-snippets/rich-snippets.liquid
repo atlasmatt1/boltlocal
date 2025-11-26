@@ -1,0 +1,110 @@
+{% comment %}
+  Rich Snippets Schema Markup for Homepage
+  Add this file as a snippet in your Shopify theme (snippets/rich-snippets.liquid)
+  Then include it in your theme.liquid file with: {% render 'rich-snippets' %}
+{% endcomment %}
+
+{% if template.name == 'index' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}",
+  "logo": "{{ shop.brand.logo.url | default: shop.secure_url | append: shop.brand.logo | img_url: 'master' }}",
+  "description": "{{ shop.description | escape }}",
+  {% if shop.address %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ shop.address.street }}",
+    "addressLocality": "{{ shop.address.city }}",
+    "addressRegion": "{{ shop.address.province_code }}",
+    "postalCode": "{{ shop.address.zip }}",
+    "addressCountry": "{{ shop.address.country_code }}"
+  },
+  {% endif %}
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "{{ shop.phone | default: '+1-XXX-XXX-XXXX' }}",
+    "contactType": "customer service",
+    "areaServed": "{{ shop.address.country_code | default: 'US' }}",
+    "availableLanguage": ["English"]
+  },
+  "sameAs": [
+    {% if settings.social_facebook_link != blank %}"{{ settings.social_facebook_link }}"{% endif %}
+    {% if settings.social_instagram_link != blank %},{{ settings.social_instagram_link | json }}{% endif %}
+    {% if settings.social_twitter_link != blank %},{{ settings.social_twitter_link | json }}{% endif %}
+    {% if settings.social_linkedin_link != blank %},{{ settings.social_linkedin_link | json }}{% endif %}
+    {% if settings.social_youtube_link != blank %},{{ settings.social_youtube_link | json }}{% endif %}
+    {% if settings.social_pinterest_link != blank %},{{ settings.social_pinterest_link | json }}{% endif %}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "{{ shop.url }}/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ shop.url }}"
+    }
+  ]
+}
+</script>
+
+{% comment %} Optional: Add Featured Products Schema if you have products on homepage {% endcomment %}
+{% if collections.frontpage.products.size > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for product in collections.frontpage.products limit: 12 %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "Product",
+        "name": {{ product.title | json }},
+        "url": "{{ shop.url }}{{ product.url }}",
+        "image": "{{ product.featured_image | img_url: 'grande' }}",
+        "description": {{ product.description | strip_html | truncate: 200 | json }},
+        {% if product.available %}
+        "offers": {
+          "@type": "Offer",
+          "price": "{{ product.price | money_without_currency | remove: ',' }}",
+          "priceCurrency": "{{ shop.currency }}",
+          "availability": "https://schema.org/InStock",
+          "url": "{{ shop.url }}{{ product.url }}"
+        }
+        {% endif %}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
+{% endif %}

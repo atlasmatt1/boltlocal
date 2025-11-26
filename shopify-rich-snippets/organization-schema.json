@@ -1,0 +1,29 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Sane Solution",
+  "url": "https://store.sanesolution.com",
+  "logo": "https://store.sanesolution.com/cdn/shop/files/logo.png",
+  "description": "Your company description here - update with actual business description",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Your Street Address",
+    "addressLocality": "Your City",
+    "addressRegion": "Your State",
+    "postalCode": "Your Zip",
+    "addressCountry": "US"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-XXX-XXX-XXXX",
+    "contactType": "customer service",
+    "areaServed": "US",
+    "availableLanguage": ["English"]
+  },
+  "sameAs": [
+    "https://www.facebook.com/yourpage",
+    "https://www.instagram.com/yourpage",
+    "https://twitter.com/yourpage",
+    "https://www.linkedin.com/company/yourcompany"
+  ]
+}
